@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="a">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f0508">
+<title>For You — Always</title>
+<meta name="description" content="A small universe, built for one person.">
+
+<!-- Open Graph (static — same preview for every share link) -->
+<meta property="og:title" content="For You — Always">
+<meta property="og:description" content="A small universe, built for one person.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/styles.css">
+</head>
+
+<body class="page-experience">
+
+<!-- =====================================================================
+     LOADER
+     ===================================================================== -->
+<div class="loader" id="loader">
+  <svg class="loader__flower" viewBox="0 0 200 200" aria-hidden="true">
+    <g id="petalGroup"></g>
+    <circle class="pistil" cx="100" cy="100" r="10"></circle>
+  </svg>
+  <div class="loader__poem"><span id="loaderPoem"></span></div>
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+  <div class="loader__pct"><span id="loaderPct">0</span><small>%</small></div>
+  <button class="loader__enter" id="loaderEnter" type="button">enter</button>
+</div>
+
+<!-- =====================================================================
+     BACKGROUND
+     ===================================================================== -->
+<canvas id="bg"></canvas>
+<div class="aurora"><span></span><span></span><span></span></div>
+
+<!-- =====================================================================
+     CURSOR
+     ===================================================================== -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <svg viewBox="0 0 60 60">
+    <g>
+      <path class="cursor__petal" d="M30 30 C 22 26 22 13 30 6 C 38 13 38 26 30 30 Z" transform="rotate(0 30 30)"/>
+      <path class="cursor__petal" d="M30 30 C 22 26 22 13 30 6 C 38 13 38 26 30 30 Z" transform="rotate(60 30 30)"/>
+      <path class="cursor__petal" d="M30 30 C 22 26 22 13 30 6 C 38 13 38 26 30 30 Z" transform="rotate(120 30 30)"/>
+      <path class="cursor__petal" d="M30 30 C 22 26 22 13 30 6 C 38 13 38 26 30 30 Z" transform="rotate(180 30 30)"/>
+      <path class="cursor__petal" d="M30 30 C 22 26 22 13 30 6 C 38 13 38 26 30 30 Z" transform="rotate(240 30 30)"/>
+      <path class="cursor__petal" d="M30 30 C 22 26 22 13 30 6 C 38 13 38 26 30 30 Z" transform="rotate(300 30 30)"/>
+    </g>
+    <circle class="cursor__core" cx="30" cy="30" r="4.6"/>
+  </svg>
+</div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<!-- =====================================================================
+     FLOATING UI
+     ===================================================================== -->
+<div class="progress" id="progress"></div>
+
+<div class="theme-switch" id="themeSwitch" role="group" aria-label="Colour theme">
+  <button class="theme-dot active" data-theme="a" style="--d:#FE4365" aria-label="Coral Rose" type="button"></button>
+  <button class="theme-dot" data-theme="b" style="--d:#D9CEB2" aria-label="Vintage Sage" type="button"></button>
+  <button class="theme-dot" data-theme="c" style="--d:#69D2E7" aria-label="Ember Sky" type="button"></button>
+</div>
+
+<nav class="dots" id="dots" aria-label="Chapters">
+  <a href="#hero"     data-label="begin"></a>
+  <a href="#prologue" data-label="prologue"></a>
+  <a href="#reasons"  data-label="reasons"></a>
+  <a href="#moments"  data-label="moments"></a>
+  <a href="#gallery"  data-label="pictures"></a>
+  <a href="#letter"   data-label="letter"></a>
+  <a href="#garden"   data-label="garden"></a>
+  <a href="#finale"   data-label="always"></a>
+</nav>
+
+<div class="music" id="music" hidden>
+  <button class="music__btn" id="musicBtn" aria-label="Play or pause music" type="button">
+    <svg class="ico-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+    <svg class="ico-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+  </button>
+  <span class="music__title" id="musicTitle">now playing</span>
+  <div class="music__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <audio id="musicAudio" preload="none"></audio>
+</div>
+
+<!-- =====================================================================
+     MAIN
+     ===================================================================== -->
+<main id="app">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <p class="hero__eyebrow">a small universe, built for one person</p>
+    <h1 class="hero__title">
+      <span class="hero__line"><span class="hero__word" style="--d:0">For</span></span>
+      <span class="hero__line"><span class="hero__word hero__word--accent" style="--d:1">You</span></span>
+    </h1>
+    <p class="hero__sub">scroll gently — everything here is yours</p>
+    <div class="days-counter" id="daysCounter" hidden>
+      <span class="days-counter__num" id="daysNum">0</span>
+      <span class="days-counter__label">days together</span>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- PROLOGUE -->
+  <section class="chapter" id="prologue">
+    <div class="chapter__head reveal">
+      <span class="chapter__num">01</span>
+      <h2 class="chapter__title">Before <em>anything</em> else</h2>
+    </div>
+    <div class="poem" id="poem"></div>
+  </section>
+
+  <!-- REASONS -->
+  <section class="chapter" id="reasons">
+    <div class="chapter__head reveal">
+      <span class="chapter__num">02</span>
+      <h2 class="chapter__title">Reasons, in <em>no particular</em> order</h2>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- MOMENTS -->
+  <section class="chapter" id="moments">
+    <div class="chapter__head reveal">
+      <span class="chapter__num">03</span>
+      <h2 class="chapter__title">Us, in <em>fragments</em></h2>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- GALLERY (hidden if no photos) -->
+  <section class="chapter" id="gallerySection" hidden>
+    <div class="chapter__head reveal">
+      <span class="chapter__num">04</span>
+      <h2 class="chapter__title">Us, in <em>pictures</em></h2>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- LETTER with envelope -->
+  <section class="chapter letter" id="letter">
+    <div class="chapter__head reveal">
+      <span class="chapter__num">05</span>
+      <h2 class="chapter__title">A letter I <em>couldn't</em> say out loud</h2>
+    </div>
+    <div class="envelope" id="envelope">
+      <div class="envelope__card" id="envelopeCard" role="button" tabindex="0" aria-label="Open the letter">
+        <div class="envelope__seal" aria-hidden="true">♥</div>
+        <p class="envelope__hint">tap to open</p>
+      </div>
+      <div class="letter__paper" id="letterPaper">
+        <p class="letter__salutation">Hey <span id="herName">you</span>,</p>
+        <p class="letter__body" id="letterBody"></p>
+        <p class="letter__sign">— always, <span id="yourName">yours</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GARDEN -->
+  <section class="chapter garden" id="garden">
+    <div class="chapter__head reveal">
+      <span class="chapter__num">06</span>
+      <h2 class="chapter__title">Plant something <em>for me</em></h2>
+    </div>
+    <p class="garden__hint reveal">touch the dark and watch it bloom</p>
+    <div class="garden__field reveal" id="gardenField"></div>
+  </section>
+
+  <!-- FINALE -->
+  <section class="finale" id="finale">
+    <div class="finale__heart" id="finaleHeart" aria-hidden="true">
+      <svg viewBox="0 0 60 60">
+        <path d="M30 52 C 4 34, 4 14, 18 10 C 25 8, 29 13, 30 17 C 31 13, 35 8, 42 10 C 56 14, 56 34, 30 52 Z"/>
+      </svg>
+    </div>
+    <h2 class="finale__title reveal">Always<em>.</em></h2>
+    <p class="finale__text reveal" style="--i:1">no matter how many times we have to start again</p>
+    <div class="reactions" id="reactions"></div>
+    <button class="finale__btn reveal" id="secretBtn" type="button" style="--i:2">don't press this</button>
+    <p class="finale__secret" id="secretMsg">You pressed it. Of course you did.<br>That's exactly why I love you.</p>
+  </section>
+
+  <div class="footer">made by hand, with <span>♥</span>, for you</div>
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo">
+  <div class="lightbox__inner">
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Close">×</button>
+    <img id="lightboxImg" alt="">
+    <p class="lightbox__caption" id="lightboxCaption"></p>
+  </div>
+</div>
+
+<!-- ERROR / NOT-FOUND STATE -->
+<div class="state" id="state" hidden>
+  <h2 class="state__title" id="stateTitle"></h2>
+  <p class="state__text" id="stateText"></p>
+  <a class="state__btn" id="stateBtn" href="/">make your own</a>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- =====================================================================
+     SCRIPTS
+     ===================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
